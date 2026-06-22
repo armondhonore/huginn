@@ -1,0 +1,33 @@
+application:
+  name: huginn
+  pods:
+  - name: app
+    image: ghcr.io/huginn/huginn:latest
+    path: /
+    servicePorts:
+    - 3000
+    vars:
+      DATABASE_ADAPTER: postgresql
+      DATABASE_HOST: postgres.pod
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: huginn
+      DATABASE_USERNAME: huginn
+      DATABASE_PASSWORD: huginn
+      APP_SECRET_TOKEN: "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1"
+      DOMAIN: "relaxed-weasel-huginn.cloud.nexlayer.ai"
+      REQUIRE_CONFIRMED_EMAIL: "false"
+      INVITATION_CODE: "nexlayer"
+      SEED_USERNAME: "admin"
+      SEED_PASSWORD: "nexlayer2024"
+  - name: postgres
+    image: postgres:16-alpine
+    servicePorts:
+    - 5432
+    vars:
+      POSTGRES_DB: huginn
+      POSTGRES_USER: huginn
+      POSTGRES_PASSWORD: huginn
+    volumes:
+    - name: huginn-db
+      mountPath: /var/lib/postgresql/data
+      size: 5Gi
